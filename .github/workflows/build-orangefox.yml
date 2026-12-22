@@ -55,9 +55,16 @@ jobs:
         run: |
           FOX_BRANCH="${{ inputs.fox_branch || '11.0' }}"
           mkdir -p "$GITHUB_WORKSPACE/fox_sync" "$GITHUB_WORKSPACE/fox"
-          git clone --depth=1 https://gitlab.com/OrangeFox/sync.git "$GITHUB_WORKSPACE/fox_sync/sync"
-          cd "$GITHUB_WORKSPACE/fox_sync/sync"
+          if [ "$FOX_BRANCH" = "11.0" ]; then
+            git clone https://gitlab.com/OrangeFox/sync.git "$GITHUB_WORKSPACE/fox_sync/sync"
+            cd "$GITHUB_WORKSPACE/fox_sync/sync"
+            git checkout 970a16d6
+          else
+            git clone --depth=1 https://gitlab.com/OrangeFox/sync.git "$GITHUB_WORKSPACE/fox_sync/sync"
+            cd "$GITHUB_WORKSPACE/fox_sync/sync"
+          fi
           ./orangefox_sync.sh --branch "$FOX_BRANCH" --path "$GITHUB_WORKSPACE/fox"
+          test -f "$GITHUB_WORKSPACE/fox/build/envsetup.sh"
 
       - name: Instalar Device Tree motorola/java
         run: |
