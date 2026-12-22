@@ -1,0 +1,22 @@
+# OrangeFox / TWRP Extra Partitions — Motorola Moto G20 (java / Unisoc UMS512)
+# <mount_point>        <fstype>   <device>                           <device2>                <flags>
+
+/boot                  emmc       /dev/block/by-name/boot                                     flags=display="Boot";slotselect;backup=1;flashimg=1
+/dtbo                  emmc       /dev/block/by-name/dtbo                                     flags=display="DTBO";slotselect;backup=1;flashimg=1
+/super                 emmc       /dev/block/by-name/super                                    flags=display="Super";backup=0;flashimg=1
+
+# AVB / VBMeta
+/vbmeta                emmc       /dev/block/by-name/vbmeta                                   flags=display="VBMeta";slotselect;backup=1;flashimg=1
+/vbmeta_system         emmc       /dev/block/by-name/vbmeta_system                            flags=display="VBMeta System";slotselect;backup=1;flashimg=1
+/vbmeta_vendor         emmc       /dev/block/by-name/vbmeta_vendor                            flags=display="VBMeta Vendor";slotselect;backup=1;flashimg=1
+/vbmeta_product        emmc       /dev/block/by-name/vbmeta_product                           flags=display="VBMeta Product";slotselect;backup=1;flashimg=1
+/vbmeta_system_ext     emmc       /dev/block/by-name/vbmeta_system_ext                        flags=display="VBMeta SystemExt";slotselect;backup=1;flashimg=1
+
+# Persistent / Calibration / Cache
+/persist               emmc       /dev/block/by-name/persist                                  flags=display="Persist";backup=1
+/prodnv                ext4       /dev/block/by-name/prodnv                                   flags=display="ProdNV";backup=1
+/cache                 ext4       /dev/block/by-name/cache                                    flags=display="Cache";wipeingui
+
+# Removable Storage
+/external_sd           auto       /dev/block/mmcblk1p1               /dev/block/mmcblk1       flags=display="MicroSD";storage;wipeingui;removable
+/usb_otg               auto       /dev/block/sda1                    /dev/block/sda           flags=display="USB-OTG";storage;wipeingui;removable

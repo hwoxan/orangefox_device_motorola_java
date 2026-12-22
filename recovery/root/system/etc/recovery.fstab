@@ -1,0 +1,15 @@
+# Android fstab v2 — Motorola Moto G20 (java / Unisoc UMS512)
+# <src>                                         <mnt_point>  <type>  <mnt_flags and options>                                      <fs_mgr_flags>
+
+# Logical Dynamic Partitions (super = 5200 MiB)
+system                                          /system      ext4    ro,barrier=1                                                 wait,logical,first_stage_mount,slotselect
+system_ext                                      /system_ext  ext4    ro,barrier=1                                                 wait,logical,first_stage_mount,slotselect
+vendor                                          /vendor      ext4    ro,barrier=1                                                 wait,logical,first_stage_mount,slotselect
+product                                         /product     ext4    ro,barrier=1                                                 wait,logical,first_stage_mount,slotselect
+
+# Userdata & Metadata
+/dev/block/by-name/metadata                     /metadata    ext4    noatime,nosuid,nodev,errors=panic                            wait,formattable,first_stage_mount,check
+/dev/block/by-name/userdata                     /data        f2fs    noatime,nosuid,nodev,discard,inline_xattr,inline_data        wait,check,reservedsize=128M,formattable
+
+# Misc
+/dev/block/by-name/misc                         /misc        emmc    defaults                                                     defaults

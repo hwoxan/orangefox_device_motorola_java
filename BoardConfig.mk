@@ -1,0 +1,146 @@
+#
+# BoardConfig.mk — OrangeFox Recovery para Motorola Moto G20 (java)
+# Hardware: Unisoc UMS512 (Tiger T700 / sharkl5pro), board p352
+# Todos os offsets, header v2, DTB (DT_TABLE), os_patch_level 2023-03 e AVB footer
+# sao obrigatorios para o U-Boot Unisoc SHARKL5PRO.
+#
+
+DEVICE_PATH := device/motorola/java
+
+# Build compatibility (minimal TWRP/OrangeFox manifest)
+ALLOW_MISSING_DEPENDENCIES := true
+BUILD_BROKEN_DUP_RULES := true
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+
+# Platform
+TARGET_BOARD_PLATFORM := ums512
+TARGET_BOOTLOADER_BOARD_NAME := p352
+TARGET_NO_BOOTLOADER := true
+TARGET_NO_RADIOIMAGE := true
+BOARD_USES_UNISOC_HARDWARE := true
+
+# Architecture (arm64 + arm32)
+TARGET_ARCH := arm64
+TARGET_ARCH_VARIANT := armv8-a
+TARGET_CPU_ABI := arm64-v8a
+TARGET_CPU_ABI2 :=
+TARGET_CPU_VARIANT := generic
+TARGET_CPU_VARIANT_RUNTIME := cortex-a55
+
+TARGET_2ND_ARCH := arm
+TARGET_2ND_ARCH_VARIANT := armv8-2a
+TARGET_2ND_CPU_ABI := armeabi-v7a
+TARGET_2ND_CPU_ABI2 := armeabi
+TARGET_2ND_CPU_VARIANT := generic
+TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a55
+
+TARGET_IS_64_BIT := true
+TARGET_SUPPORTS_64_BIT_APPS := true
+TARGET_USES_64_BIT_BINDER := true
+
+# A/B Recovery-as-Boot
+AB_OTA_UPDATER := true
+TARGET_NO_RECOVERY := true
+BOARD_USES_RECOVERY_AS_BOOT := true
+
+# Boot Image Header v2 & Offsets (CRITICOS para U-Boot Unisoc)
+BOARD_BOOTIMG_HEADER_VERSION := 2
+BOARD_BOOTIMAGE_PARTITION_SIZE := 67108864
+BOARD_KERNEL_BASE := 0x00000000
+BOARD_KERNEL_OFFSET := 0x00008000
+BOARD_RAMDISK_OFFSET := 0x05400000
+BOARD_SECOND_OFFSET := 0x00f00000
+BOARD_KERNEL_TAGS_OFFSET := 0x00000100
+BOARD_DTB_OFFSET := 0x01f00000
+BOARD_KERNEL_PAGESIZE := 2048
+BOARD_KERNEL_CMDLINE := console=ttyS1,115200n8 loglevel=7 ignore_loglevel androidboot.init_fatal_reboot_target=recovery
+
+# Prebuilt Kernel 4.14.193-ab66-3 + DT_TABLE DTB + DTBO (extraidos do boot.img validado)
+TARGET_FORCE_PREBUILT_KERNEL := true
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image
+TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
+BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
+
+# Parametros mkbootimg (pinagem obrigatoria em 11.0.0 / 2023-03 + DT_TABLE + ramdisk 0x05400000)
+BOARD_MKBOOTIMG_ARGS += \
+    --header_version $(BOARD_BOOTIMG_HEADER_VERSION) \
+    --base $(BOARD_KERNEL_BASE) \
+    --kernel_offset $(BOARD_KERNEL_OFFSET) \
+    --ramdisk_offset $(BOARD_RAMDISK_OFFSET) \
+    --tags_offset $(BOARD_KERNEL_TAGS_OFFSET) \
+    --dtb $(TARGET_PREBUILT_DTB) \
+    --dtb_offset $(BOARD_DTB_OFFSET) \
+    --os_version 11.0.0 \
+    --os_patch_level 2023-03
+
+BOARD_RECOVERY_MKBOOTIMG_ARGS := $(BOARD_MKBOOTIMG_ARGS)
+
+# AVB Hash Footer (OBRIGATORIO: U-Boot exige AVB footer de 64 MiB antes de inicializar o display)
+BOARD_AVB_ENABLE := true
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
+BOARD_AVB_BOOT_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
+BOARD_AVB_BOOT_ALGORITHM := SHA256_RSA4096
+BOARD_AVB_BOOT_ROLLBACK_INDEX := 0
+BOARD_AVB_BOOT_ROLLBACK_INDEX_LOCATION := 2
+
+# Dynamic Partitions (Super = 5200 MiB exatos = 5452595200 B)
+BOARD_FLASH_BLOCK_SIZE := 131072
+BOARD_HAS_LARGE_FILESYSTEM := true
+BOARD_SUPER_PARTITION_SIZE := 5452595200
+BOARD_SUPER_PARTITION_GROUPS := motorola_dynamic_partitions
+BOARD_SUPER_PARTITION_METADATA_DEVICE := super
+BOARD_MOTOROLA_DYNAMIC_PARTITIONS_SIZE := 5448400896
+BOARD_MOTOROLA_DYNAMIC_PARTITIONS_PARTITION_LIST := system system_ext vendor product
+
+# Filesystems
+BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
+BOARD_USES_METADATA_PARTITION := true
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_USE_F2FS := true
+TARGET_COPY_OUT_VENDOR := vendor
+TARGET_COPY_OUT_PRODUCT := product
+TARGET_COPY_OUT_SYSTEM_EXT := system_ext
+
+# Recovery fstab & Display (720x1600 HD+ 20:9)
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
+TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
+TARGET_SCREEN_DENSITY := 280
+
+# TWRP / OrangeFox Flags (v1 estavel sem FBE; FBE planejado para v2)
+TW_THEME := portrait_hdpi
+TW_BRIGHTNESS_PATH := "/sys/devices/platform/soc/soc:ap-ahb/20400000.dsi/20400000.dsi.0/display/panel0/sprd_backlight/brightness"
+TW_DEFAULT_BRIGHTNESS := 500
+TW_MAX_BRIGHTNESS := 4000
+TW_INPUT_BLACKLIST := "hbtp_vm"
+TW_NO_SCREEN_BLANK := true
+TW_NO_FASTBOOT_BOOT := true
+TW_EXTRA_LANGUAGES := true
+TW_USE_TOOLBOX := true
+TW_INCLUDE_FASTBOOTD := true
+TW_INCLUDE_NTFS_3G := true
+TW_INCLUDE_REPACKTOOLS := true
+TW_INCLUDE_RESETPROP := true
+TW_INCLUDE_LIBRESETPROP := true
+TW_EXCLUDE_TWRPAPP := true
+TW_EXCLUDE_APEX := true
+TW_NO_LEGACY_PROPS := true
+RECOVERY_SDCARD_ON_DATA := true
+TW_USE_EXTERNAL_STORAGE := true
+
+# v1: priorizar boot limpo e touch funcional (sem FBE keymaster)
+TW_INCLUDE_CRYPTO := false
+TW_INCLUDE_CRYPTO_FBE := false
+TW_INCLUDE_FBE_METADATA_DECRYPT := false
+
+# Logs de diagnostico
+TWRP_INCLUDE_LOGCAT := true
+TARGET_USES_LOGD := true
+
+# Anti-rollback pin (stock Moto G20)
+PLATFORM_VERSION := 11.0.0
+PLATFORM_SECURITY_PATCH := 2023-03-05
+VENDOR_SECURITY_PATCH := 2023-03-05

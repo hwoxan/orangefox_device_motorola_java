@@ -1,0 +1,20 @@
+#
+# init.recovery.ums512_1h10.rc — Moto G20 (java / Unisoc UMS512)
+# Configura USB ConfigFS (adbd/MTP/fastbootd) e carrega os drivers de touchscreen + firmware Ilitek.
+#
+
+on init
+    setprop sys.usb.configfs 1
+    setprop sys.usb.controller musb-hdrc.0.auto
+
+on fs
+    wait /dev/block/platform/soc/soc:ap-ahb/71400000.sdio
+    symlink /dev/block/platform/soc/soc:ap-ahb/71400000.sdio /dev/block/bootdevice
+
+    # Touchscreen out-of-tree modules (Ilitek ILI9882N + fallbacks FocalTech/Novatek)
+    # Firmware obrigatorio /vendor/firmware/ILITEK_FW_TXD_7806S empacotado no ramdisk
+    insmod /vendor/lib/modules/oreo_ili9882n.ko
+    insmod /vendor/lib/modules/focaltech_touch.ko
+    insmod /vendor/lib/modules/NVT_Touch.ko
+
+    write /proc/sys/kernel/dmesg_restrict 0
