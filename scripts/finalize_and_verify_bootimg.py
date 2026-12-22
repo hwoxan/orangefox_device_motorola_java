@@ -31,8 +31,10 @@ EXPECTED_TAGS_ADDR = 0x00000100
 EXPECTED_DTB_ADDR = 0x01F00000
 EXPECTED_OS_VERSION_RAW = 0x16000173  # 11.0.0 + 2023-03
 EXPECTED_DTB_MAGIC = b"\xd7\xb7\xab\x1e"
+MAX_RAMDISK_COMPRESSED_BYTES = 22 * 1024 * 1024  # 22 MiB (evitar estouro de buffer U-Boot Unisoc)
 
 REQUIRED_RAMDISK_FILES = [
+    "first_stage_ramdisk/fstab.ums512_1h10",
     "init.recovery.ums512_1h10.rc",
     "vendor/lib/modules/oreo_ili9882n.ko",
     "vendor/lib/modules/focaltech_touch.ko",
@@ -209,6 +211,10 @@ def verify_bootimg(boot_path: str, avbtool: str = None) -> None:
     if hdr["dtb_sz"] == 0 or not dtb.startswith(EXPECTED_DTB_MAGIC):
         errors.append(
             f"DTB invalido: size={hdr['dtb_sz']} magic={dtb[:4].hex()} (esperado DT_TABLE d7b7ab1e)"
+        )
+    if hdr["rsize"] > MAX_RAMDISK_COMPRESSED_BYTES:
+        errors.append(
+            f"Ramdisk comprimido muito grande: {hdr['rsize']} bytes (limite {MAX_RAMDISK_COMPRESSED_BYTES})"
         )
     if len(data) != EXPECTED_PARTITION_SIZE:
         errors.append(f"Tamanho total={len(data)} bytes (esperado {EXPECTED_PARTITION_SIZE})")

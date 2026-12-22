@@ -53,7 +53,7 @@ BOARD_SECOND_OFFSET := 0x00f00000
 BOARD_KERNEL_TAGS_OFFSET := 0x00000100
 BOARD_DTB_OFFSET := 0x01f00000
 BOARD_KERNEL_PAGESIZE := 2048
-BOARD_KERNEL_CMDLINE := console=ttyS1,115200n8 loglevel=7 ignore_loglevel androidboot.init_fatal_reboot_target=recovery
+BOARD_KERNEL_CMDLINE := console=ttyS1,115200n8 loglevel=7 ignore_loglevel
 
 # Prebuilt Kernel 4.14.193-ab66-3 + DT_TABLE DTB + DTBO (extraidos do boot.img validado)
 TARGET_FORCE_PREBUILT_KERNEL := true
@@ -118,7 +118,10 @@ TW_MAX_BRIGHTNESS := 4000
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_NO_SCREEN_BLANK := true
 TW_NO_FASTBOOT_BOOT := true
-TW_EXTRA_LANGUAGES := true
+TW_EXCLUDE_DEFAULT_USB_INIT := true
+TW_NO_BIND_SYSTEM := true
+BOARD_BUILD_SYSTEM_ROOT_IMAGE := false
+TW_EXTRA_LANGUAGES := false
 TW_USE_TOOLBOX := true
 TW_INCLUDE_FASTBOOTD := true
 TW_INCLUDE_NTFS_3G := true

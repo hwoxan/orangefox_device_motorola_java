@@ -1,5 +1,5 @@
 #
-# OrangeFox Build Variables — Motorola Moto G20 (java)
+# OrangeFox Build Variables — Motorola Moto G20 (java) — fox_11.0 enxuto
 #
 
 FDEVICE="java"
@@ -22,7 +22,7 @@ if [ "$1" = "$FDEVICE" ] || [ "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
     export OF_CLOCK_POS=1
     export OF_ALLOW_DISABLE_NAVBAR=0
 
-    # Hardware / Features
+    # Hardware / Features (sem bloat para manter ramdisk enxuto no U-Boot Unisoc)
     export OF_USE_GREEN_LED=0
     export OF_FLASHLIGHT_ENABLE=0
     export FOX_VANILLA_BUILD=1
@@ -33,19 +33,11 @@ if [ "$1" = "$FDEVICE" ] || [ "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
     export OF_SKIP_DECRYPTED_ADOPTED_STORAGE=1
     export OF_USE_MAGISKBOOT=1
     export OF_USE_MAGISKBOOT_FOR_ALL_PATCHES=1
-
-    # Utilitarios uteis no recovery
-    export FOX_USE_BASH_SHELL=1
-    export FOX_ASH_IS_BASH=1
-    export FOX_USE_TAR_BINARY=1
-    export FOX_USE_SED_BINARY=1
-    export FOX_USE_XZ_UTILS=1
-    export FOX_USE_NANO_EDITOR=1
     export FOX_DELETE_AROMAFM=1
-    export FOX_ENABLE_APP_MANAGER=1
+    export FOX_NO_SAMSUNG_SPECIAL=1
 
     # Identificacao da build
     export OF_MAINTAINER="hwoxan"
     export FOX_TARGET_DEVICES="java,moto_g20"
-    export FOX_VARIANT="v1"
+    export FOX_VARIANT="v1.1"
 fi

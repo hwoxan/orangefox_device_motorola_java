@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       fox_branch:
-        description: "Branch do OrangeFox (12.1 recomendado)"
+        description: "Branch do OrangeFox (11.0 recomendado para kernel 4.14 / Android 11)"
         required: true
-        default: "12.1"
+        default: "11.0"
         type: choice
         options:
-          - "12.1"
           - "11.0"
+          - "12.1"
 
 jobs:
   build:
@@ -51,9 +51,9 @@ jobs:
           git config --global user.email "hwoxan@users.noreply.github.com"
           git config --global color.ui false
 
-      - name: Sincronizar fontes OrangeFox (${{ inputs.fox_branch || '12.1' }})
+      - name: Sincronizar fontes OrangeFox (${{ inputs.fox_branch || '11.0' }})
         run: |
-          FOX_BRANCH="${{ inputs.fox_branch || '12.1' }}"
+          FOX_BRANCH="${{ inputs.fox_branch || '11.0' }}"
           mkdir -p "$GITHUB_WORKSPACE/fox_sync" "$GITHUB_WORKSPACE/fox"
           git clone --depth=1 https://gitlab.com/OrangeFox/sync.git "$GITHUB_WORKSPACE/fox_sync/sync"
           cd "$GITHUB_WORKSPACE/fox_sync/sync"
@@ -130,6 +130,6 @@ jobs:
       - name: Publicar artefatos OrangeFox validados
         uses: actions/upload-artifact@v4
         with:
-          name: OrangeFox-MotoG20-java-${{ inputs.fox_branch || '12.1' }}
+          name: OrangeFox-MotoG20-java-${{ inputs.fox_branch || '11.0' }}
           path: release/*
           retention-days: 30
