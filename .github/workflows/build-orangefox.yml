@@ -91,7 +91,10 @@ jobs:
             exit 1
           fi
 
-          AVBTOOL=$(find "$GITHUB_WORKSPACE/fox" -name "avbtool" -o -name "avbtool.py" | grep -E "host/linux-x86/bin/avbtool|external/avb/avbtool" | head -n 1)
+          AVBTOOL="$GITHUB_WORKSPACE/fox/out/host/linux-x86/bin/avbtool"
+          if [ ! -f "$AVBTOOL" ]; then
+            AVBTOOL=$(find "$GITHUB_WORKSPACE/fox" -type f \( -name "avbtool" -o -name "avbtool.py" \) | grep -E "host/linux-x86/bin/avbtool|external/avb/avbtool" | head -n 1)
+          fi
           KEY_PEM="$GITHUB_WORKSPACE/fox/external/avb/test/data/testkey_rsa4096.pem"
           FOX_ZIP=$(ls "$OUT_DIR"/OrangeFox-*.zip 2>/dev/null | head -n 1 || true)
 

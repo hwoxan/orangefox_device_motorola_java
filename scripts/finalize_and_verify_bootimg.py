@@ -158,8 +158,8 @@ def finalize_bootimg(boot_path: str, avbtool: str, key_path: str) -> None:
     with open(boot_path, "wb") as f:
         f.write(data)
 
-    cmd = [
-        avbtool,
+    avb_cmd = ["python3", avbtool] if avbtool.endswith(".py") else [avbtool]
+    cmd = avb_cmd + [
         "add_hash_footer",
         "--image",
         boot_path,
@@ -225,7 +225,8 @@ def verify_bootimg(boot_path: str, avbtool: str = None) -> None:
         errors.append(f"Falha ao inspecionar ramdisk: {exc}")
 
     if avbtool:
-        res = subprocess.run([avbtool, "info_image", "--image", boot_path], capture_output=True, text=True)
+        avb_cmd = ["python3", avbtool] if avbtool.endswith(".py") else [avbtool]
+        res = subprocess.run(avb_cmd + ["info_image", "--image", boot_path], capture_output=True, text=True)
         if res.returncode != 0:
             errors.append(f"avbtool info_image falhou: {res.stderr.strip()}")
         else:
