@@ -25,7 +25,7 @@ if [ "$1" = "$FDEVICE" ] || [ "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
     # Hardware / Features
     export OF_USE_GREEN_LED=0
     export OF_FLASHLIGHT_ENABLE=0
-    export OF_VANILLA_BUILD=1
+    export FOX_VANILLA_BUILD=1
     export OF_NO_TREBLE_COMPATIBILITY_CHECK=1
     export OF_NO_MIUI_PATCH_WARNING=1
     export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
@@ -46,6 +46,6 @@ if [ "$1" = "$FDEVICE" ] || [ "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 
     # Identificacao da build
     export OF_MAINTAINER="hwoxan"
-    export OF_TARGET_DEVICES="java,moto_g20"
+    export FOX_TARGET_DEVICES="java,moto_g20"
     export FOX_VARIANT="v1"
 fi
