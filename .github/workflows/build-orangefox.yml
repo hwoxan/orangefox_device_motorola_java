@@ -69,14 +69,15 @@ jobs:
       - name: Compilar OrangeFox (recovery-as-boot)
         shell: bash
         run: |
+          set +e +o pipefail
           cd "$GITHUB_WORKSPACE/fox"
           export ALLOW_MISSING_DEPENDENCIES=true
           export LC_ALL="C"
           export FOX_BUILD_DEVICE="java"
           source build/envsetup.sh
           source device/motorola/java/vendorsetup.sh java
-          lunch twrp_java-eng
-          mka -j$(nproc) adbd bootimage
+          lunch twrp_java-eng || exit 1
+          mka -j$(nproc) adbd bootimage || exit 1
 
       - name: Finalizar AVB footer e validar guardrails anti-brick
         shell: bash
